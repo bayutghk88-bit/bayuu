@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Up Roblox PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Arial;
+  background:#0b0b0f;
+  color:#fff;
+}
+header{
+  padding:30px;
+  text-align:center;
+  background:linear-gradient(90deg,#ff005a,#7a00ff);
+}
+header h1{margin:0;font-size:32px}
+header p{opacity:.9}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:#14141c;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+h2{margin-top:0;border-left:5px solid #ff005a;padding-left:12px}
+label{display:block;margin-top:15px;font-weight:600}
+select,input,textarea{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border-radius:10px;
+  border:none;
+  background:#1e1e2a;
+  color:#fff;
+}
+textarea{resize:none}
+
+.price{
+  margin-top:15px;
+  font-size:18px;
+  color:#00ffb2;
+  font-weight:bold;
+}
+
+button{
+  margin-top:20px;
+  width:100%;
+  padding:15px;
+  font-size:16px;
+  font-weight:bold;
+  border:none;
+  border-radius:12px;
+  background:#25D366;
+  color:#000;
+  cursor:pointer;
+}
+
+.note{
+  font-size:14px;
+  opacity:.85;
+  line-height:1.6;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  font-size:13px;
+  color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TOP UP ROBLOX PRO</h1>
+  <p>Cepat • Aman • Terpercaya</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🛒 Form Order</h2>
+
+<label>Username Roblox</label>
+<input id="username" placeholder="contoh: PlayerRoblox123">
+
+<label>Pilih Paket</label>
+<select id="paket" onchange="updateHarga()">
+  <option value="">-- Pilih Paket --</option>
+
+  <optgroup label="PAKET A">
+    <option value="80 Robux|16000">80 Robux – Rp16.000</option>
+    <option value="160 Robux|34000">160 Robux – Rp34.000</option>
+    <option value="240 Robux|48500">240 Robux – Rp48.500</option>
+    <option value="320 Robux|63000">320 Robux – Rp63.000</option>
+    <option value="400 Robux|77500">400 Robux – Rp77.500</option>
+  </optgroup>
+
+  <optgroup label="PAKET B - REGULER">
+    <option value="500 Robux|80500">500 Robux – Rp80.500</option>
+    <option value="1000 Robux|155000">1.000 Robux – Rp155.000</option>
+    <option value="1500 Robux|230500">1.500 Robux – Rp230.500</option>
+    <option value="2000 Robux|305000">2.000 Robux – Rp305.000</option>
+    <option value="2500 Robux|380500">2.500 Robux – Rp380.500</option>
+    <option value="3000 Robux|455000">3.000 Robux – Rp455.000</option>
+    <option value="3500 Robux|530500">3.500 Robux – Rp530.500</option>
+    <option value="4000 Robux|605000">4.000 Robux – Rp605.000</option>
+    <option value="4500 Robux|805500">4.500 Robux – Rp805.500</option>
+    <option value="10000 Robux|1500000">10.000 Robux – Rp1.500.000</option>
+  </optgroup>
+
+  <optgroup label="PAKET B - PREMIUM">
+    <option value="450 Robux + Premium|73500">450 Robux + Premium – Rp73.500</option>
+    <option value="1000 Robux + Premium|155000">1.000 Robux + Premium – Rp155.000</option>
+    <option value="2200 Robux + Premium|294000">2.200 Robux + Premium – Rp294.000</option>
+  </optgroup>
+</select>
+
+<label>Kode Backup (khusus Premium)</label>
+<textarea id="backup" rows="3" placeholder="Masukkan minimal 3 kode backup (pisahkan dengan enter)"></textarea>
+
+<div class="price" id="harga">Total: -</div>
+
+<button onclick="order()">ORDER VIA WHATSAPP</button>
+</div>
+
+<div class="card note">
+<h2>📋 Catatan Penting</h2>
+<ul>
+<li>Premium hanya bisa <b>1x per bulan</b></li>
+<li>Proses ±15–30 menit (maks. 3 jam)</li>
+<li>Wajib backup code terbaru</li>
+<li>Pastikan email & password benar</li>
+</ul>
+</div>
+
+<div class="card note">
+<h2>💳 Pembayaran</h2>
+<p><b>DANA:</b> 0859-2726-0466</p>
+<p><b>Rekening:</b> 1720275402</p>
+<p><b>A/N:</b> Pitawulandari</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 Top Up Roblox • Bukan afiliasi resmi Roblox
+</footer>
+
+<script>
+function updateHarga(){
+  const paket=document.getElementById("paket").value;
+  if(!paket){document.getElementById("harga").innerText="Total: -";return;}
+  const harga=paket.split("|")[1];
+  document.getElementById("harga").innerText="Total: Rp "+Number(harga).toLocaleString("id-ID");
+}
+
+function order(){
+  const user=document.getElementById("username").value;
+  const paket=document.getElementById("paket").value;
+  const backup=document.getElementById("backup").value;
+
+  if(!user||!paket){
+    alert("Lengkapi data order!");
+    return;
+  }
+
+  const detail=paket.split("|")[0];
+  const harga=paket.split("|")[1];
+
+  let text=`ORDER ROBUX\nUsername: ${user}\nPaket: ${detail}\nHarga: Rp ${Number(harga).toLocaleString("id-ID")}`;
+  if(backup) text+=`\nBackup Code:\n${backup}`;
+
+  window.open(`https://wa.me/6285927260466?text=${encodeURIComponent(text)}`);
+}
+</script>
+
+</body>
+</html>
